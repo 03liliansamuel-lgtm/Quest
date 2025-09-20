@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00ff99">
+<link rel="icon" href="icon-192.png">
+    <title>Système Moïse - Vers le Sommet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27, #16213e, #0f3460);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d9de0, #e15554);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ffd93d;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .level-display {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            padding: 18px 35px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .quote {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid #ffd93d;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-style: italic;
+            text-align: center;
+            color: #ffd93d;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d9de0);
+            z-index: -1;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 0.7;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-name {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ffd93d;
+            margin-bottom: 10px;
+        }
+
+        .stat-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f);
+            border-radius: 5px;
+            transition: width 0.8s ease;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .quest-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .quest-category {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.15);
+            border-radius: 25px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quest-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f, #4d9de0);
+        }
+
+        .quest-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .entrepreneur-title { background: linear-gradient(45deg, #ff6b6b, #ff8e8e); }
+        .physique-title { background: linear-gradient(45deg, #6bcf7f, #4ecdc4); }
+        .argent-title { background: linear-gradient(45deg, #ffd93d, #ffb347); }
+        .competences-title { background: linear-gradient(45deg, #4d9de0, #667eea); }
+        .mindset-title { background: linear-gradient(45deg, #e15554, #764ba2); }
+        .bad-habits-title { background: linear-gradient(45deg, #ff9a9e, #fecfef); color: #333; }
+
+        .quest-item {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .quest-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #ff6b6b, #ffd93d);
+            border-radius: 15px 0 0 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .quest-item:hover::before {
+            opacity: 1;
+        }
+
+        .quest-item:hover {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+            transform: translateX(8px);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .quest-item.completed {
+            background: linear-gradient(145deg, rgba(76, 205, 196, 0.2), rgba(76, 205, 196, 0.1));
+            border-color: #4ecdc4;
+        }
+
+        .quest-item.completed::before {
+            background: linear-gradient(180deg, #4ecdc4, #6bcf7f);
+            opacity: 1;
+        }
+
+        .quest-item.bad-habit.completed {
+            background: linear-gradient(145deg, rgba(255, 107, 107, 0.2), rgba(255, 107, 107, 0.1));
+            border-color: #ff6b6b;
+        }
+
+        .quest-item.bad-habit.completed::before {
+            background: linear-gradient(180deg, #ff6b6b, #e15554);
+            opacity: 1;
+        }
+
+        .quest-info {
+            flex: 1;
+        }
+
+        .quest-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .quest-reward {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            color: #ffd93d;
+        }
+
+        .quest-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-complete {
+            background: linear-gradient(45deg, #4ecdc4, #6bcf7f);
+            color: white;
+        }
+
+        .btn-complete:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(76, 205, 196, 0.4);
+        }
+
+        .btn-reset {
+            background: linear-gradient(45deg, #ff6b6b, #e15554);
+            color: white;
+        }
+
+        .btn-reset:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .achievements {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 30px;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .achievements::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ffd93d, #ffb347, #ff6b6b, #ffd93d);
+            z-index: -1;
+            border-radius: 25px;
+            opacity: 0.3;
+        }
+
+        .achievements h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .achievement {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            opacity: 0.3;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .achievement.unlocked {
+            opacity: 1;
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.1));
+            border-color: #ffd700;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            transform: scale(1.02);
+        }
+
+        .achievement.unlocked::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 2rem;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: rotate(0deg); }
+            50% { opacity: 0.5; transform: rotate(180deg); }
+        }
+
+        .cheat-codes {
+            background: linear-gradient(145deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05));
+            border: 2px solid rgba(255, 107, 107, 0.3);
+            border-radius: 25px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .cheat-codes h3 {
+            text-align: center;
+            color: #ff6b6b;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .cheat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .cheat-item {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cheat-item:hover {
+            background: rgba(255, 107, 107, 0.2);
+            transform: scale(1.02);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #4ecdc4, #6bcf7f);
+            color: white;
+            padding: 18px 30px;
+            border-radius: 15px;
+            font-weight: bold;
+            transform: translateX(400px);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+            box-shadow: 0 8px 25px rgba(76, 205, 196, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .controls {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .controls button {
+            margin: 5px 10px;
+            padding: 12px 25px;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .quest-sections, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .quest-item {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .quest-controls {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ SYSTÈME MOÏSE - ASCENSION 10/10 ⚡</h1>
+            <div class="subtitle">"De Zéro à Héros - L'Éveil du Futur Empereur"</div>
+            <div class="level-display">
+                Rang: <span id="playerLevel">Débutant</span> | XP: <span id="currentXP">0</span>/<span id="neededXP">100</span>
+            </div>
+            <div class="quote" id="motivationalQuote">
+                "Un homme qui ne rêve pas est un homme qui ne vit pas. Aujourd'hui, Moïse, tu construis ton empire." - Système
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-name">Mentalité d'Empereur</div>
+                <div class="stat-value" id="mindsetStat">0</div>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" id="mindsetBar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-name">Machine à Cash</div>
+                <div class="stat-value" id="moneyStat">0</div>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" id="moneyBar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💪</div>
+                <div class="stat-name">Physique de Titan</div>
+                <div class="stat-value" id="healthStat">0</div>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" id="healthBar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🧠</div>
+                <div class="stat-name">Compétences Elite</div>
+                <div class="stat-value" id="skillStat">0</div>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" id="skillBar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👑</div>
+                <div class="stat-name">Charisme Royal</div>
+                <div class="stat-value" id="socialStat">0</div>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" id="socialBar" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-name">Discipline de Fer</div>
+                <div class="stat-value" id="disciplineStat">0</div>
+                <div class="stat-bar">
+                    <div class="stat-bar-fill" id="disciplineBar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cheat-codes">
+            <h3>💎 CHEAT CODES - ARGENT GRATUIT 💎</h3>
+            <div class="cheat-grid" id="cheatCodesGrid"></div>
+        </div>
+
+        <div class="quest-sections">
+            <div class="quest-category">
+                <div class="category-title entrepreneur-title">🔥 ENTREPRENEUR MINDSET</div>
+                <div id="entrepreneurQuests"></div>
+            </div>
+
+            <div class="quest-category">
+                <div class="category-title physique-title">💪 PHYSIQUE DE CHAMPION</div>
+                <div id="physiqueQuests"></div>
+            </div>
+
+            <div class="quest-category">
+                <div class="category-title argent-title">💰 MACHINE À CASH</div>
+                <div id="argentQuests"></div>
+            </div>
+
+            <div class="quest-category">
+                <div class="category-title competences-title">🧠 COMPÉTENCES ELITE</div>
+                <div id="competencesQuests"></div>
+            </div>
+
+            <div class="quest-category">
+                <div class="category-title mindset-title">👑 MENTAL DE ROI</div>
+                <div id="mindsetQuests"></div>
+            </div>
+
+            <div class="quest-category">
+                <div class="category-title bad-habits-title">⚠️ ÉLIMINER LES FAIBLESSES</div>
+                <div id="badHabitsQuests"></div>
+            </div>
+        </div>
+
+        <div class="achievements">
+            <h3>🏆 TITRES DE NOBLESSE DÉBLOQUÉS</h3>
+            <div class="achievement-grid" id="achievementsGrid"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-complete" onclick="exportProgress()">📥 Sauvegarder</button>
+            <button class="btn btn-complete" onclick="importProgress()">📤 Charger</button>
+            <button class="btn btn-reset" onclick="resetAllProgress()">🔄 Reset</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        let gameData = {
+            level: 1,
+            xp: 0,
+            stats: {
+                mindset: 0,
+                money: 0,
+                health: 0,
+                skill: 0,
+                social: 0,
+                discipline: 0
+            },
+            questsCompleted: {},
+            achievements: {},
+            cheatCodesUsed: {}
+        };
+
+        const levelNames = [
+            'Débutant', 'Apprenti', 'Guerrier', 'Elite', 'Maître', 'Expert', 'Légende', 'Titan', 'Empereur', 'Dieu'
+        ];
+
+        const motivationalQuotes = [
+            "Moïse, chaque quête complétée te rapproche de ton empire de 500k€.",
+            "Tu n'es plus le même qu'hier. Tu évolues, tu grandis, tu deviens invincible.",
+            "Solo Leveling dans la vraie vie commence maintenant. Level up!",
+            "Elon Musk a commencé quelque part. Toi aussi, tu peux révolutionner le monde.",
+            "La procrastination tue les rêves. L'action les réalise. Agis maintenant!",
+            "Ton physique de titan se construit répétition après répétition.",
+            "Dans 3 ans, tu seras méconnaissable. Continue, champion!"
+        ];
+
+        const cheatCodes = [
+            { 
+                id: 'freelance_5euros', 
+                name: '💸 Micro-Mission 5€', 
+                description: 'Fiverr: Créer logo simple (Canva)', 
+                reward: '+5€ réels', 
+                action: 'Aller sur Fiverr → Créer gig "Logo basique 5€"' 
+            },
+            { 
+                id: 'surveys_10euros', 
+                name: '📱 Sondages Rémunérés', 
+                description: 'Swagbucks + Toluna (30min/jour)', 
+                reward: '+10€/semaine', 
+                action: 'S\'inscrire sur Swagbucks et Toluna' 
+            },
+            { 
+                id: 'instagram_monetize', 
+                name: '📸 Insta Monétisé', 
+                description: 'Poster citations motivation daily', 
+                reward: 'Audience → Affiliation', 
+                action: 'Créer @moise_entrepreneur + poste 1x/jour' 
+            },
+            { 
+                id: 'youtube_shorts', 
+                name: '🎥 YouTube Shorts', 
+                description: 'Résumés livres business 60sec', 
+                reward: 'Monétisation à 1000 abos', 
+                action: 'Chaîne YT + 1 Short/jour sur entrepreneuriat' 
+            },
+            { 
+                id: 'dropshipping_test', 
+                name: '📦 Test Dropshipping', 
+                description: 'Produit à 0€ sur Facebook', 
+                reward: 'Profits potentiels', 
+                action: 'Trouver produit viral + page Facebook gratuite' 
+            },
+            { 
+                id: 'skills_marketplace', 
+                name: '🛠️ Vends tes Skills', 
+                description: 'Aide aux devoirs sur Superprof', 
+                reward: '+15€/heure', 
+                action: 'Profil Superprof: Aide marketing/business' 
+            }
+        ];
+
+        const quests = {
+            entrepreneur: [
+                { id: 'read_entrepreneur_book', name: 'Lire livre entrepreneuriat 30min', reward: '+3 Mindset, +2 Compétences', xp: 35, stats: { mindset: 3, skill: 2 } },
+                { id: 'watch_business_video', name: 'Analyser stratégie de Yomi Denzel', reward: '+4 Mindset, +3 Argent', xp: 40, stats: { mindset: 4, money: 3 } },
+                { id: 'network_entrepreneur', name: 'Contacter 1 entrepreneur sur LinkedIn', reward: '+5 Social, +3 Argent', xp: 45, stats: { social: 5, money: 3 } },
+                { id: 'business_idea_daily', name: 'Noter 3 idées business dans carnet', reward: '+3 Mindset, +2 Compétences', xp: 30, stats: { mindset: 3, skill: 2 } },
+                { id: 'market_research', name: 'Analyser un marché rentable 1h', reward: '+4 Compétences, +4 Argent', xp: 50, stats: { skill: 4, money: 4 } },
+                { id: 'pitch_practice', name: 'Entraîner pitch de 2min devant miroir', reward: '+3 Social, +2 Mindset', xp: 35, stats: { social: 3, mindset: 2 } },
+                { id: 'business_podcast', name: 'Écouter podcast business pendant sport', reward: '+2 Mindset, +2 Compétences', xp: 25, stats: { mindset: 2, skill: 2 } },
+                { id: 'failure_analysis', name: 'Analyser échec d\'entrepreneur célèbre', reward: '+4 Mindset, +2 Compétences', xp: 40, stats: { mindset: 4, skill: 2 } }
+            ],
+            physique: [
+                { id: 'calisthenics_session', name: 'Session calisthénie 45min', reward: '+4 Physique, +2 Discipline', xp: 40, stats: { health: 4, discipline: 2 } },
+                { id: 'pushups_100', name: '100 pompes (réparties dans la journée)', reward: '+3 Physique, +3 Discipline', xp: 35, stats: { health: 3, discipline: 3 } },
+                { id: 'pullups_progression', name: 'Tractions: 1 de plus qu\'hier', reward: '+3 Physique, +2 Discipline', xp: 35, stats: { health: 3, discipline: 2 } },
+                { id: 'meal_prep', name: 'Préparer repas sains pour demain', reward: '+2 Physique, +1 Discipline', xp: 25, stats: { health: 2, discipline: 1 } },
+                { id: 'water_3L', name: 'Boire 3L d\'eau (niveau titan)', reward: '+2 Physique', xp: 20, stats: { health: 2 } },
+                { id: 'cold_shower', name: 'Douche froide 2min (mental de fer)', reward: '+2 Physique, +3 Discipline', xp: 30, stats: { health: 2, discipline: 3 } },
+                { id: 'morning_workout', name: 'Réveil 6h + workout immédiat', reward: '+3 Physique, +4 Discipline', xp: 45, stats: { health: 3, discipline: 4 } },
+                { id: 'stretching_advanced', name: 'Étirements avancés 20min', reward: '+2 Physique, +1 Discipline', xp: 25, stats: { health: 2, discipline: 1 } }
+            ],
+            argent: [{ id: 'fiverr_gig_create', name: 'Créer nouveau service sur Fiverr', reward: '+6 Argent, +3 Compétences', xp: 50, stats: { money: 6, skill: 3 } },
+                { id: 'marketing_study', name: 'Étudier stratégies marketing 1h', reward: '+5 Argent, +4 Compétences', xp: 45, stats: { money: 5, skill: 4 } },
+                { id: 'social_media_monetization', name: 'Poster contenu business sur Instagram', reward: '+3 Argent, +2 Social', xp: 30, stats: { money: 3, social: 2 } },
+                { id: 'survey_money', name: 'Faire sondages rémunérés 30min', reward: '+2 Argent, +1 Discipline', xp: 25, stats: { money: 2, discipline: 1 } },
+                { id: 'investment_learning', name: 'Apprendre investissement/crypto 1h', reward: '+4 Argent, +3 Compétences', xp: 40, stats: { money: 4, skill: 3 } },
+                { id: 'skill_monetize', name: 'Vendre compétence (aide devoirs)', reward: '+5 Argent, +2 Social', xp: 40, stats: { money: 5, social: 2 } },
+                { id: 'dropshipping_research', name: 'Rechercher produits dropshipping tendance', reward: '+4 Argent, +3 Compétences', xp: 35, stats: { money: 4, skill: 3 } },
+                { id: 'youtube_content', name: 'Créer contenu YT business/motivation', reward: '+4 Argent, +3 Social', xp: 40, stats: { money: 4, social: 3 } }
+            ],
+            competences: [
+                { id: 'programming_daily', name: 'Coder 1h (Python/JavaScript)', reward: '+5 Compétences, +2 Argent', xp: 45, stats: { skill: 5, money: 2 } },
+                { id: 'marketing_digital_course', name: 'Cours marketing digital gratuit', reward: '+4 Compétences, +3 Argent', xp: 40, stats: { skill: 4, money: 3 } },
+                { id: 'language_english', name: 'Anglais business 30min (Duolingo)', reward: '+3 Compétences, +2 Social', xp: 30, stats: { skill: 3, social: 2 } },
+                { id: 'photoshop_tutorial', name: 'Tutorial Photoshop/Canva 45min', reward: '+3 Compétences, +2 Argent', xp: 35, stats: { skill: 3, money: 2 } },
+                { id: 'sales_technique', name: 'Étudier techniques de vente', reward: '+4 Compétences, +3 Argent', xp: 40, stats: { skill: 4, money: 3 } },
+                { id: 'excel_advanced', name: 'Maîtriser fonctions Excel avancées', reward: '+3 Compétences, +2 Argent', xp: 35, stats: { skill: 3, money: 2 } },
+                { id: 'copywriting_practice', name: 'Écrire texte publicitaire percutant', reward: '+4 Compétences, +3 Argent', xp: 40, stats: { skill: 4, money: 3 } },
+                { id: 'seo_basics', name: 'Apprendre bases SEO (référencement)', reward: '+4 Compétences, +3 Argent', xp: 40, stats: { skill: 4, money: 3 } }
+            ],
+            mindset: [
+                { id: 'meditation_emperor', name: 'Méditation "Empereur" 20min', reward: '+4 Mindset, +2 Discipline', xp: 35, stats: { mindset: 4, discipline: 2 } },
+                { id: 'visualization_success', name: 'Visualiser succès futur 15min', reward: '+3 Mindset', xp: 25, stats: { mindset: 3 } },
+                { id: 'gratitude_3_wins', name: 'Noter 3 victoires du jour', reward: '+2 Mindset', xp: 20, stats: { mindset: 2 } },
+                { id: 'affirmations_power', name: 'Affirmations: "Je suis un empereur"', reward: '+3 Mindset, +1 Discipline', xp: 25, stats: { mindset: 3, discipline: 1 } },
+                { id: 'stoic_philosophy', name: 'Lire Marcus Aurelius 20min', reward: '+4 Mindset, +2 Compétences', xp: 35, stats: { mindset: 4, skill: 2 } },
+                { id: 'goal_planning', name: 'Planifier objectifs semaine/mois', reward: '+3 Mindset, +2 Discipline', xp: 30, stats: { mindset: 3, discipline: 2 } },
+                { id: 'fear_confrontation', name: 'Faire 1 chose qui fait peur', reward: '+5 Mindset, +3 Discipline', xp: 50, stats: { mindset: 5, discipline: 3 } },
+                { id: 'mentor_content', name: 'Étudier contenu d\'un mentor (Billiz)', reward: '+3 Mindset, +2 Compétences', xp: 30, stats: { mindset: 3, skill: 2 } }
+            ],
+            badHabits: [
+                { id: 'no_social_media_waste', name: 'Éviter réseaux sociaux inutiles', reward: '+3 Discipline, +2 Mindset', xp: 35, stats: { discipline: 3, mindset: 2 }, isBadHabit: true },
+                { id: 'no_masturbation', name: 'NoFap - Éviter masturbation', reward: '+4 Discipline, +3 Mindset, +2 Physique', xp: 50, stats: { discipline: 4, mindset: 3, health: 2 }, isBadHabit: true },
+                { id: 'no_gaming_excess', name: 'Gaming max 30min (ou 0)', reward: '+3 Discipline, +2 Compétences', xp: 35, stats: { discipline: 3, skill: 2 }, isBadHabit: true },
+                { id: 'no_junk_food', name: 'Éviter malbouffe/sucreries', reward: '+3 Discipline, +2 Physique', xp: 35, stats: { discipline: 3, health: 2 }, isBadHabit: true },
+                { id: 'no_procrastination', name: 'Action immédiate - 0 procrastination', reward: '+4 Discipline, +2 Mindset', xp: 40, stats: { discipline: 4, mindset: 2 }, isBadHabit: true },
+                { id: 'no_negative_people', name: 'Éviter personnes négatives', reward: '+2 Mindset, +1 Social', xp: 25, stats: { mindset: 2, social: 1 }, isBadHabit: true },
+                { id: 'no_excuses', name: 'Journée sans excuses/plaintes', reward: '+3 Discipline, +3 Mindset', xp: 40, stats: { discipline: 3, mindset: 3 }, isBadHabit: true },
+                { id: 'no_late_wake', name: 'Pas de grasse matinée (réveil -7h)', reward: '+2 Discipline, +1 Physique', xp: 30, stats: { discipline: 2, health: 1 }, isBadHabit: true }
+            ]
+        };
+
+        const achievements = {
+            first_step: { name: 'Premier Pas d\'Empereur', description: 'Compléter première quête', condition: () => getTotalCompletedQuests() >= 1 },
+            discipline_iron: { name: 'Discipline de Fer', description: '50 points Discipline', condition: () => gameData.stats.discipline >= 50 },
+            money_machine: { name: 'Machine à Cash', description: '100 points Argent', condition: () => gameData.stats.money >= 100 },
+            titan_physique: { name: 'Physique de Titan', description: '100 points Physique', condition: () => gameData.stats.health >= 100 },
+            skill_master: { name: 'Maître des Compétences', description: '150 points Compétences', condition: () => gameData.stats.skill >= 150 },
+            emperor_mindset: { name: 'Mindset d\'Empereur', description: '100 points Mindset', condition: () => gameData.stats.mindset >= 100 },
+            social_king: { name: 'Roi du Social', description: '75 points Social', condition: () => gameData.stats.social >= 75 },
+            level_titan: { name: 'Rang Titan', description: 'Atteindre niveau 7', condition: () => gameData.level >= 7 },
+            habit_destroyer: { name: 'Destructeur d\'Habitudes', description: '30 mauvaises habitudes éliminées', condition: () => getBadHabitsCompleted() >= 30 },
+            entrepreneur_elite: { name: 'Entrepreneur Elite', description: '50 quêtes entrepreneur', condition: () => getQuestsCategoryCompleted('entrepreneur') >= 50 },
+            balanced_god: { name: 'Équilibre Divin', description: '50+ dans toutes les stats', condition: () => Object.values(gameData.stats).every(stat => stat >= 50) },
+            cheat_master: { name: 'Maître des Cheat Codes', description: 'Utiliser 5 cheat codes différents', condition: () => Object.keys(gameData.cheatCodesUsed).length >= 5 }
+        };
+
+        function getTotalCompletedQuests() {
+            return Object.values(gameData.questsCompleted).reduce((sum, count) => sum + count, 0);
+        }
+
+        function getBadHabitsCompleted() {
+            return Object.keys(gameData.questsCompleted)
+                .filter(questId => isQuestBadHabit(questId))
+                .reduce((sum, questId) => sum + gameData.questsCompleted[questId], 0);
+        }
+
+        function getQuestsCategoryCompleted(category) {
+            return quests[category].reduce((sum, quest) => sum + (gameData.questsCompleted[quest.id] || 0), 0);
+        }
+
+        function isQuestBadHabit(questId) {
+            for (let category of Object.values(quests)) {
+                const quest = category.find(q => q.id === questId);
+                if (quest && quest.isBadHabit) return true;
+            }
+            return false;
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        function updateStats() {
+            Object.keys(gameData.stats).forEach(stat => {
+                const value = gameData.stats[stat];
+                const maxStat = 300;
+                document.getElementById(stat + 'Stat').textContent = value;
+                document.getElementById(stat + 'Bar').style.width = Math.min((value / maxStat) * 100, 100) + '%';
+            });
+        }
+
+        function updateLevel() {
+            const neededXP = gameData.level * 120;
+            const levelName = levelNames[Math.min(gameData.level - 1, levelNames.length - 1)];
+            document.getElementById('playerLevel').textContent = levelName;
+            document.getElementById('currentXP').textContent = gameData.xp;
+            document.getElementById('neededXP').textContent = neededXP;
+
+            if (gameData.xp >= neededXP && gameData.level < 10) {
+                gameData.level++;
+                gameData.xp -= neededXP;
+                showNotification(`🔥 RANG UP! Tu es maintenant ${levelNames[gameData.level - 1]}!`);
+                updateMotivationalQuote();
+                updateLevel();
+            }
+        }
+
+        function updateMotivationalQuote() {
+            const quote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            document.getElementById('motivationalQuote').textContent = quote;
+        }
+
+        function checkAchievements() {
+            Object.keys(achievements).forEach(achievementId => {
+                if (!gameData.achievements[achievementId] && achievements[achievementId].condition()) {
+                    gameData.achievements[achievementId] = true;
+                    showNotification(`🏆 TITRE DÉBLOQUÉ: ${achievements[achievementId].name}!`);
+                    updateAchievements();
+                }
+            });
+        }
+
+        function updateAchievements() {
+            const achievementsGrid = document.getElementById('achievementsGrid');
+            achievementsGrid.innerHTML = '';
+            
+            Object.keys(achievements).forEach(achievementId => {
+                const achievement = achievements[achievementId];
+                const isUnlocked = gameData.achievements[achievementId];
+                
+                const achievementDiv = document.createElement('div');
+                achievementDiv.className = `achievement ${isUnlocked ? 'unlocked' : ''}`;
+                achievementDiv.innerHTML = `
+                    <div style="font-size: 2rem; margin-bottom: 12px;">${isUnlocked ? '👑' : '🔒'}</div>
+                    <div style="font-weight: bold; margin-bottom: 8px; color: ${isUnlocked ? '#ffd93d' : '#666'};">${achievement.name}</div>
+                    <div style="font-size: 0.85rem; opacity: 0.8;">${achievement.description}</div>
+                `;
+                achievementsGrid.appendChild(achievementDiv);
+            });
+        }
+
+        function renderCheatCodes() {
+            const cheatGrid = document.getElementById('cheatCodesGrid');
+            cheatGrid.innerHTML = '';
+
+            cheatCodes.forEach(cheat => {
+                const isUsed = gameData.cheatCodesUsed[cheat.id] > 0;
+                const usedCount = gameData.cheatCodesUsed[cheat.id] || 0;
+
+                const cheatDiv = document.createElement('div');
+                cheatDiv.className = 'cheat-item';
+                cheatDiv.onclick = () => useCheatCode(cheat.id);
+                cheatDiv.innerHTML = `
+                    <div style="font-weight: bold; color: #ff6b6b; margin-bottom: 8px;">
+                        ${cheat.name} ${usedCount > 0 ? `(${usedCount}x utilisé)` : ''}
+                    </div>
+                    <div style="margin-bottom: 8px; font-size: 0.9rem;">${cheat.description}</div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">💡 ${cheat.action}</div>
+                    <div style="color: #4ecdc4; font-weight: bold; margin-top: 5px;">Récompense: ${cheat.reward}</div>
+                `;
+                cheatCodesGrid.appendChild(cheatDiv);
+            });
+        }
+
+        function useCheatCode(cheatId) {
+            const cheat = cheatCodes.find(c => c.id === cheatId);
+            if (!cheat) return;
+
+            gameData.cheatCodesUsed[cheatId] = (gameData.cheatCodesUsed[cheatId] || 0) + 1;
+            
+            // Bonus XP pour utiliser cheat codes
+            gameData.xp += 25;
+            gameData.stats.money += 3;
+            gameData.stats.skill += 2;
+
+            updateStats();
+            updateLevel();
+            checkAchievements();
+            renderCheatCodes();
+
+            showNotification(`💎 CHEAT CODE ACTIVÉ: ${cheat.name}! Maintenant ACTION!`);
+        }
+
+        function completeQuest(questId) {
+            let quest = null;
+            for (let category of Object.values(quests)) {
+                quest = category.find(q => q.id === questId);
+                if (quest) break;
+            }
+
+            if (!quest) return;
+
+            gameData.xp += quest.xp;
+            Object.keys(quest.stats).forEach(stat => {
+                gameData.stats[stat] += quest.stats[stat];
+            });
+
+            gameData.questsCompleted[questId] = (gameData.questsCompleted[questId] || 0) + 1;
+
+            updateStats();
+            updateLevel();
+            checkAchievements();
+            renderQuests();
+
+            const messages = [
+                `⚡ EXCELLENT Moïse! +${quest.xp} XP!`,
+                `🔥 TU PROGRESSES! Level up imminent!`,
+                `💪 FORCE ET HONNEUR! Continue comme ça!`,
+                `👑 FUTUR EMPEREUR en action! Respect!`,
+                `🚀 VERS L'INFINI! Tu deviens imbattable!`
+            ];
+            const message = messages[Math.floor(Math.random() * messages.length)];
+            showNotification(message);
+
+            // Changer quote de motivation après certaines quêtes
+            if (Math.random() < 0.3) {
+                setTimeout(updateMotivationalQuote, 1000);
+            }
+        }
+
+        function resetQuest(questId) {
+            if (gameData.questsCompleted[questId] > 0) {
+                gameData.questsCompleted[questId]--;
+                if (gameData.questsCompleted[questId] === 0) {
+                    delete gameData.questsCompleted[questId];
+                }
+                renderQuests();
+                showNotification(`↩️ Quête remise à zéro`);
+            }
+        }
+
+        function renderQuests() {
+            const categoryMappings = {
+                entrepreneur: 'entrepreneurQuests',
+                physique: 'physiqueQuests', 
+                argent: 'argentQuests',
+                competences: 'competencesQuests',
+                mindset: 'mindsetQuests',
+                badHabits: 'badHabitsQuests'
+            };
+
+            Object.keys(quests).forEach(category => {
+                const container = document.getElementById(categoryMappings[category]);
+                if (!container) return;
+                
+                container.innerHTML = '';
+
+                quests[category].forEach(quest => {
+                    const isCompleted = gameData.questsCompleted[quest.id] > 0;
+                    const completedCount = gameData.questsCompleted[quest.id] || 0;
+
+                    const questDiv = document.createElement('div');
+                    questDiv.className = `quest-item ${isCompleted ? 'completed' : ''} ${quest.isBadHabit ? 'bad-habit' : ''}`;
+                    
+                    questDiv.innerHTML = `
+                        <div class="quest-info">
+                            <div class="quest-name">
+                                ${quest.name} ${completedCount > 0 ? `(${completedCount}x)` : ''}
+                            </div>
+                            <div class="quest-reward">${quest.reward} | +${quest.xp} XP</div>
+                        </div>
+                        <div class="quest-controls">
+                            <button class="btn btn-complete" onclick="completeQuest('${quest.id}')">
+                                ${quest.isBadHabit ? '💪 Évité' : '⚡ FAIT'}
+                            </button>
+                            ${completedCount > 0 ? `<button class="btn btn-reset" onclick="resetQuest('${quest.id}')">↩️</button>` : ''}
+                        </div>
+                    `;
+
+                    container.appendChild(questDiv);
+                });
+            });
+        }
+
+        function exportProgress() {
+            const data = JSON.stringify(gameData, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'moise_emperor_progress.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showNotification('💾 Progression Moïse sauvegardée!');
+        }
+
+        function importProgress() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const importedData = JSON.parse(e.target.result);
+                            gameData = { ...gameData, ...importedData };
+                            updateStats();
+                            updateLevel();
+                            updateAchievements();
+                            renderQuests();
+                            renderCheatCodes();
+                            showNotification('📤 Progression chargée! Welcome back Emperor!');
+                        } catch (error) {
+                            showNotification('❌ Erreur lors du chargement');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        function resetAllProgress() {
+            if (confirm('⚠️ Moïse, veux-tu vraiment remettre à zéro ton ascension vers le sommet? (Action irréversible)')) {
+                gameData = {
+                    level: 1,
+                    xp: 0,
+                    stats: {
+                        mindset: 0,
+                        money: 0,
+                        health: 0,
+                        skill: 0,
+                        social: 0,
+                        discipline: 0
+                    },
+                    questsCompleted: {},
+                    achievements: {},
+                    cheatCodesUsed: {}
+                };
+                
+                updateStats();
+                updateLevel();
+                updateAchievements();
+                renderQuests();
+                renderCheatCodes();
+                updateMotivationalQuote();
+                showNotification('🔄 Nouveau départ! L\'empereur renaît de ses cendres!');
+            }
+        }
+
+        // Auto-update motivational quote every 5 minutes
+        setInterval(updateMotivationalQuote, 300000);
+
+        window.onload = function() {
+            updateStats();
+            updateLevel();
+            updateAchievements();
+            renderQuests();
+            renderCheatCodes();
+            updateMotivationalQuote();
+            
+            setTimeout(() => {
+                showNotification('🔥 Salut Empereur Moïse! Ton empire t\'attend. COMMENÇONS!');
+            }, 1500);
+
+            // Message d'encouragement aléatoire toutes les 15 minutes
+            setInterval(() => {
+                const encouragements = [
+                    "💪 Moïse, n'oublie pas tes quêtes!",
+                    "🚀 Ton futur empereur-self te regarde!",
+                    "⚡ Chaque minute compte pour ton empire!",
+                    "👑 La grandeur n'attend pas. Agis maintenant!"
+                ];
+                if (Math.random() < 0.3) { // 30% de chance
+                    showNotification(encouragements[Math.floor(Math.random() * encouragements.length)]);
+                }
+            }, 900000); // 15 minutes
+        };
+    </script>
+    if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('Service Worker enregistré', reg))
+      .catch(err => console.log('Erreur Service Worker', err));
+  });
+}
+</body>
+</html>
